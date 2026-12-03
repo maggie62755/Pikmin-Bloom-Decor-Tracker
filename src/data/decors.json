@@ -2613,6 +2613,31 @@
             ]
         },
         {
+            "id": "event_handbell",
+            "name": "Handbell",
+            "name_ch": "手搖鈴",
+            "icon": "special.png",
+            "image_path": "Handbell",
+            "variants": [
+                {
+                    "id": "event_handbell",
+                    "name": "Handbell",
+                    "name_ch": "手搖鈴",
+                    "image_name": "Handbell",
+                    "colors": [
+                        "red",
+                        "yellow",
+                        "blue",
+                        "white",
+                        "purple",
+                        "rock",
+                        "winged",
+                        "ice"
+                    ]
+                }
+            ]
+        },
+        {
             "id": "event_golden_toy_airplane",
             "name": "Golden Toy Airplane",
             "name_ch": "金色飛機玩具",
