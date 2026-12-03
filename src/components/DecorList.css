@@ -26,22 +26,24 @@
 }
 
 .decor-list-th-main {
-    padding: 1rem 0.75rem;
+    padding: 0.85rem 0.65rem;
     font-weight: 700;
-    color: var(--journal-ink, #2D3A28);
+    color: var(--journal-ink);
     white-space: nowrap;
-    min-width: 50px;
+    min-width: 124px;
+    max-width: 136px;
     position: sticky;
     left: 0;
-    background-color: var(--journal-surface, #F5F3ED);
+    background-color: var(--journal-paper);
     z-index: 10;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.02);
+    box-shadow: 2px 0 6px rgba(29, 59, 35, 0.06);
 }
 
 @media (min-width: 640px) {
     .decor-list-th-main {
         padding: 1.25rem 1.5rem;
         min-width: 220px;
+        max-width: none;
     }
 }
 
@@ -64,13 +66,13 @@
     margin-left: auto;
     margin-right: auto;
     border: 2px solid white;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    outline: 1px solid var(--journal-line, #E8E3D8);
+    box-shadow: 0 1px 3px rgba(29, 59, 35, 0.14);
+    outline: 1.5px solid rgba(99, 130, 96, 0.35);
 }
 
 /* 內容列樣式 */
 .decor-list-tbody tr {
-    border-bottom: 1px solid var(--journal-line, #E8E3D8);
+    border-bottom: 1px solid var(--journal-line);
     transition: background-color 0.2s ease;
 }
 
@@ -79,64 +81,57 @@
 }
 
 .decor-list-td-main {
-    padding: 0.6rem 0.5rem;
+    padding: 0.6rem 0.65rem;
+    min-width: 124px;
+    max-width: 136px;
     position: sticky;
     left: 0;
     background-color: white;
     z-index: 10;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.02);
+    box-shadow: 2px 0 6px rgba(29, 59, 35, 0.06);
     transition: background-color 0.2s ease;
 }
 
 @media (min-width: 640px) {
     .decor-list-td-main {
         padding: 1rem 1.5rem;
+        min-width: 220px;
+        max-width: none;
     }
 }
 
 .decor-list-tbody tr:hover .decor-list-td-main {
-    background-color: var(--journal-paper, #FEFDF8);
+    background-color: var(--journal-paper);
 }
 
 .decor-list-variant-name {
+    font-size: 0.78rem;
     font-weight: 700;
-    color: var(--journal-ink, #2D3A28);
+    color: var(--journal-ink);
     line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (min-width: 640px) {
+    .decor-list-variant-name {
+        font-size: 0.875rem;
+        display: block;
+    }
 }
 
 .decor-list-category-name {
     font-size: 10px;
     font-weight: 700;
-    color: var(--journal-muted, #7C8B73);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    color: var(--journal-muted);
+    letter-spacing: 0.04em;
     margin-top: 0.125rem;
-}
-
-/* 手機端點擊顯示名稱提示 */
-@media (max-width: 639px) {
-    .decor-list-td-main:active .flex.flex-col {
-        display: flex !important;
-        position: absolute;
-        left: 3rem;
-        top: 50%;
-        transform: translateY(-50%);
-        background: var(--journal-ink, #2D3A28);
-        color: white;
-        padding: 0.25rem 0.75rem;
-        border-radius: 0.5rem;
-        z-index: 50;
-        white-space: nowrap;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
-    }
-    
-    .decor-list-td-main:active .decor-list-variant-name {
-        color: white;
-    }
-    
-    .decor-list-td-main:active .decor-list-category-name {
-        color: rgba(255,255,255,0.6);
-    }
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
 }
 
 .decor-list-td-card {

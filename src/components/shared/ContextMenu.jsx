@@ -9,13 +9,22 @@ const ContextMenu = ({ onClose, onSelect, currentStatus }) => {
     const { t } = useTranslation();
     const [isVisible, setIsVisible] = useState(false);
 
-    // Trigger animation on mount
+    // Trigger animation on mount & support Escape key
     useEffect(() => {
         setIsVisible(true);
-        // Prevent body scroll when menu is open
         document.body.style.overflow = 'hidden';
-        return () => { document.body.style.overflow = 'unset'; };
-    }, []);
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                setIsVisible(false);
+                setTimeout(onClose, 200);
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.body.style.overflow = 'unset';
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, [onClose]);
 
     const handleClose = () => {
         setIsVisible(false);
@@ -44,11 +53,14 @@ const ContextMenu = ({ onClose, onSelect, currentStatus }) => {
 
             {/* Menu Card */}
             <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={t('context_menu.title')}
                 className={`
                     relative w-full max-w-xs mb-4 sm:mb-0
-                    bg-journal-paper/90 backdrop-blur-2xl 
-                    rounded-3xl shadow-[0_8px_32px_rgba(45,58,40,0.12)] 
-                    border border-white/60 
+                    bg-journal-paper/95 backdrop-blur-2xl 
+                    rounded-3xl shadow-[0_8px_32px_rgba(45,58,40,0.14)] 
+                    border border-white/70 
                     p-3 
                     transform transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)
                     ${isVisible ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-8 sm:translate-y-4'}

@@ -9,14 +9,15 @@ import Footer from './components/shared/footer';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import GlobalToast from './components/shared/GlobalToast';
 import ScrollToTop from './components/shared/ScrollToTop';
+import './App.css';
 
 // Layout Component
 const Layout = () => {
     return (
-        <div className="min-h-screen text-journal-ink selection:bg-brand-primary/20">
+        <div className="min-h-screen flex flex-col text-journal-ink selection:bg-brand-primary/20">
             <Navigation />
-            {/* pt-28: 頂部導覽列空間, pb-24 md:pb-8: 手機底部 Tab Bar + 電腦無底部 Tab */}
-            <main className="pt-28 pb-24 md:pb-8 px-4 md:px-6">
+            {/* pt-20 md:pt-28: 頂部導覽列空間, pb-8: 內容與頁尾間距 */}
+            <main className="flex-1 pt-20 md:pt-28 pb-8 px-3 sm:px-4 md:px-6">
                 <Outlet />
             </main>
             <Footer />

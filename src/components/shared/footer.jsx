@@ -10,7 +10,7 @@ const Footer = () => {
 
     return (
         <footer
-            className="relative mt-auto w-full pt-16 pb-22 md:pb-16 px-6 overflow-hidden"
+            className="footer-safe-area relative mt-auto w-full pt-14 pb-20 md:pb-16 px-6 overflow-hidden"
             style={{
                 // 這裡不設定背景色，讓 body 的 radial-gradient 透出來
                 backgroundImage: `url(${bgImage})`,

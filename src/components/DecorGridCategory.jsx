@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useTranslation, getLocalizedName } from '../i18n';
 import './DecorGridCategory.css';
 
@@ -12,10 +12,11 @@ const DecorGridCategory = React.memo(({ category, isOpen, onToggle, progress, to
       <button
         onClick={onToggle}
         className={`grid-category-header ${isOpen ? 'is-open' : ''}`}
+        aria-expanded={isOpen}
       >
         <div className="grid-category-title-area min-w-0">
           <div className={`grid-category-chevron-wrapper ${isOpen ? 'is-open' : ''}`}>
-            {isOpen ? <ChevronDown size={22} /> : <ChevronRight size={22} />}
+            <ChevronRight size={20} />
           </div>
           {category.icon && (
             <div

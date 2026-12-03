@@ -90,9 +90,11 @@ const MiniCard = React.memo(({ status, imagePath, color, onClick, variantId, col
           )}
         </div>
 
-        <div className="mini-card-status-indicator">
-          <StatusIcon status={status} size={12} variant="minimal" />
-        </div>
+        {status !== DECOR_STATUS.NOT_COLLECTED && (
+          <div className="mini-card-status-indicator">
+            <StatusIcon status={status} size={12} variant="minimal" />
+          </div>
+        )}
       </button>
 
       {/* Context Menu Overlay */}
@@ -122,20 +124,20 @@ const DecorRow = React.memo(({ variant, category, variantCollection, onCardClick
 
   return (
     <tr className="group">
-      <td className="decor-list-td-main" title={getLocalizedName(variant, language)}>
-        <div className="flex w-full items-center justify-start gap-0 sm:gap-3 text-left">
+      <td className="decor-list-td-main" title={`${getLocalizedName(category, language)} - ${getLocalizedName(variant, language)}`}>
+        <div className="flex w-full items-center justify-start gap-2 sm:gap-3 text-left">
           {category.icon && (
             <div
-              className="category-icon w-6 h-6 flex-shrink-0 opacity-80"
+              className="category-icon w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 opacity-80"
               style={{
                 WebkitMaskImage: `url(${import.meta.env.BASE_URL}images/icons/${category.icon})`,
                 maskImage: `url(${import.meta.env.BASE_URL}images/icons/${category.icon})`
               }}
             />
           )}
-          <div className="hidden sm:flex flex-col items-start text-left">
+          <div className="flex flex-col items-start text-left min-w-0">
             <div className="decor-list-variant-name leading-tight font-display font-bold">{getLocalizedName(variant, language)}</div>
-            <div className="decor-list-category-name hidden sm:block text-xs font-bold opacity-50">{getLocalizedName(category, language)}</div>
+            <div className="decor-list-category-name font-bold opacity-60">{getLocalizedName(category, language)}</div>
           </div>
         </div>
       </td>
@@ -193,7 +195,7 @@ const DecorList = ({ categories, collection, onCardClick }) => {
                 <span className="sm:hidden">{t('tracker.decor_short')}</span>
               </th>
               {PIKMIN_COLORS.map(color => (
-                <th key={color.id} className="decor-list-th-color">
+                <th key={color.id} className="decor-list-th-color" aria-label={t(`colors.${color.id}`)}>
                   <div
                     className="decor-list-color-indicator"
                     style={{ backgroundColor: color.hex }}

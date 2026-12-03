@@ -11,6 +11,13 @@
     --color-text-primary: #1D3B23;
     --color-text-secondary: #638260;
 
+    /* 語意別名：供所有元件 CSS 統一引用 */
+    --journal-paper: #FDFCF7;
+    --journal-ink: #1D3B23;
+    --journal-muted: #638260;
+    --journal-line: #F2E8D3;
+    --journal-surface: #FFFFFF;
+
     --brand-primary: #52B739;
     --brand-secondary: #FF6B98;
     --brand-accent: #FFC82C;
@@ -32,10 +39,6 @@
     --space-4: 1.5rem;
     --space-5: 2rem;
     --space-6: 3rem;
-
-    /* 花園氛圍 */
-    --journal-line: rgba(82, 183, 57, 0.05);
-    --journal-surface: rgba(255, 255, 255, 0.9);
   }
 
   body {
@@ -153,7 +156,12 @@
   .page-container {
     max-width: 80rem;
     margin: 0 auto;
-    padding: 0 var(--space-4) calc(var(--space-6) + var(--space-5)) var(--space-4);
+    padding: 0 0 calc(var(--space-6) + var(--space-3)) 0;
+  }
+  @media (min-width: 768px) {
+    .page-container {
+      padding: 0 var(--space-4) calc(var(--space-6) + var(--space-5)) var(--space-4);
+    }
   }
 
   .section-header {
@@ -303,5 +311,53 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+  }
+
+  /* 共用篩選膠囊按鈕 (Tracker 與 Dashboard 共用單一定義) */
+  .chip-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.8rem;
+    min-height: 36px;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(82, 183, 57, 0.16);
+    color: var(--journal-muted);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 2px rgba(29, 59, 35, 0.04);
+  }
+
+  @media (min-width: 640px) {
+    .chip-btn {
+      padding: 0.5rem 1rem;
+      min-height: 40px;
+      font-size: 0.875rem;
+    }
+  }
+
+  .chip-btn:hover {
+    background-color: #FFFFFF;
+    color: var(--journal-ink);
+    border-color: rgba(82, 183, 57, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .chip-btn.active {
+    background-color: var(--brand-primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(82, 183, 57, 0.28);
+    border-color: transparent;
+  }
+
+  .chip-btn.active-secondary {
+    background-color: #FFFFFF;
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
   }
 }

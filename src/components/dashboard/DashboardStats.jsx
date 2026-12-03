@@ -23,7 +23,7 @@ const StatCard = ({ value, label, color, status, isActive, onHover, isDimmed }) 
         <div className={`stat-card-value font-mono ${color} relative z-10`}>
             {value}
         </div>
-        <div className="text-sm font-semibold text-journal-muted uppercase tracking-wider relative z-10">{label}</div>
+        <div className="text-xs sm:text-sm font-semibold text-journal-muted uppercase tracking-wide relative z-10 whitespace-nowrap">{label}</div>
     </div>
 );
 

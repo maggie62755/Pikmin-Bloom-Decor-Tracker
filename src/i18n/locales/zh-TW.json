@@ -95,7 +95,9 @@
     "stat_categories": "追蹤分類",
     "action_items": "待辦事項",
     "collected_distribution": "已收藏分佈",
-    "missing_distribution": "缺漏分佈"
+    "missing_distribution": "缺漏分佈",
+    "no_chart_data": "目前沒有相關統計資料",
+    "items_unit": "項"
   },
   "status": {
     "not_collected": "未取得",

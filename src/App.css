@@ -5,9 +5,9 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* 手機版主內容區需要額外的頂部 padding（簡化 top bar） */
+/* 手機版頁尾需留出底部固定 Tab Bar 的高度 */
 @media (max-width: 767px) {
-    main {
-        padding-top: 4rem !important; /* 手機 top bar 較矮 */
+    .footer-safe-area {
+        margin-bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
     }
 }

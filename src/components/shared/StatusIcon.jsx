@@ -1,23 +1,31 @@
 import React from 'react';
-import { Sprout, Heart, Check } from 'lucide-react';
+import { Sprout, Heart, Check, CircleDashed } from 'lucide-react';
 import { DECOR_STATUS } from '../../constants';
 
 const StatusIcon = ({ status, size = 16, variant = 'full' }) => {
-    // Minimal variant (used in lists)
+    // Minimal variant (used in lists & context menu)
     if (variant === 'minimal') {
         switch (status) {
+            case DECOR_STATUS.NOT_COLLECTED:
+                return <CircleDashed size={size} className="text-journal-muted/65" strokeWidth={2.2} />;
             case DECOR_STATUS.SEEDLING:
                 return <Sprout size={size} className="text-amber-500" />;
             case DECOR_STATUS.GROWING:
-                return <Heart size={size} className="bg-pink-100 rounded-full text-pink-500" />;
+                return <Heart size={size} className="bg-pink-100 rounded-full text-pink-500 p-0.5" />;
             case DECOR_STATUS.COLLECTED:
-                return <Check size={size} className="bg-brand-primary rounded-full text-white" strokeWidth={3} />;
+                return <Check size={size} className="bg-brand-primary rounded-full text-white p-0.5" strokeWidth={3} />;
             default: return null;
         }
     }
 
-    // Full variant (used in cards/grid)
+    // Full variant (used in cards/grid/home guide/dashboard watermarks)
     switch (status) {
+        case DECOR_STATUS.NOT_COLLECTED:
+            return (
+                <div className="flex items-center justify-center w-full h-full bg-journal-line/50 rounded-full text-journal-muted/75 border border-journal-muted/20">
+                    <CircleDashed size={size * 1.15} strokeWidth={2} />
+                </div>
+            );
         case DECOR_STATUS.SEEDLING:
             return (
                 <div className="flex items-center justify-center w-full h-full bg-amber-100 rounded-full text-amber-600 shadow-sm border border-amber-200">

@@ -95,7 +95,9 @@
     "stat_categories": "Tracked Categories",
     "action_items": "Action Items",
     "collected_distribution": "Collected Distribution",
-    "missing_distribution": "Missing Distribution"
+    "missing_distribution": "Missing Distribution",
+    "no_chart_data": "No statistics available yet",
+    "items_unit": "Items"
   },
   "status": {
     "not_collected": "Not Collected",

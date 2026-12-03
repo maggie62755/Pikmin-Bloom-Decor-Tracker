@@ -149,9 +149,11 @@ const PikminCard = React.memo(({ color, status, onClick, variant, category, colo
                     <MissingImageFallback color={color} />
                 )}
 
-                <div className="pikmin-card-status-indicator">
-                    <StatusIcon status={status} size={12} />
-                </div>
+                {status !== DECOR_STATUS.NOT_COLLECTED && (
+                    <div className="pikmin-card-status-indicator">
+                        <StatusIcon status={status} size={12} />
+                    </div>
+                )}
             </div>
 
             {/* Tooltip (Only show if menu is NOT open) */}

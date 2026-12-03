@@ -165,101 +165,95 @@ const Tracker = () => {
                     </span>
                 </h1>
             </div>
-            {/* Sticky Minimialist Toolbar */}
+            {/* Sticky Minimalist Toolbar */}
             <div className={`tracker-sticky-header ${isCompactSticky ? 'compact' : ''}`}>
+                <div className="tracker-toolbar-panel">
+                    {/* Row 1: Search + Always-Visible View Toggle */}
+                    <div className="tracker-top-row">
+                        <div className="tracker-search-bar">
+                            <Search className="search-icon text-journal-muted flex-shrink-0" size={18} aria-hidden="true" />
+                            <input
+                                type="text"
+                                placeholder={t('tracker.search_placeholder')}
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="search-input-minimal"
+                                aria-label={t('tracker.search_placeholder')}
+                            />
+                            {searchQuery && (
+                                <button
+                                    type="button"
+                                    onClick={() => setSearchQuery('')}
+                                    className="search-clear-btn text-journal-muted hover:text-journal-ink p-1 rounded-full"
+                                    aria-label={t('tracker.clear_search')}
+                                >
+                                    <X size={16} />
+                                </button>
+                            )}
+                        </div>
 
-                {/* Row 1: Search */}
-                <div className="tracker-search-bar">
-                    <Search className="search-icon" size={20} aria-hidden="true" />
-                    <input
-                        type="text"
-                        placeholder={t('tracker.search_placeholder')}
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="search-input-minimal"
-                        aria-label={t('tracker.search_placeholder')}
-                    />
-                    {searchQuery && (
-                        <button
-                            type="button"
-                            onClick={() => setSearchQuery('')}
-                            className="search-clear-btn"
-                            aria-label={t('tracker.clear_search')}
-                        >
-                            <X size={16} />
-                        </button>
-                    )}
-                </div>
-
-                {/* Row 2: Filter Chips & Actions (Horizontal Scroll) */}
-                <div className="tracker-filter-row no-scrollbar">
-
-                    {/* Filter Chips */}
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                        {[
-                            { id: 'all', labelKey: 'tracker.filter_all' },
-                            { id: 'standard', labelKey: 'tracker.filter_standard' },
-                            { id: 'event', labelKey: 'tracker.filter_event' },
-                        ].map(type => (
+                        <div className="tracker-view-toggle">
                             <button
                                 type="button"
-                                key={type.id}
-                                onClick={() => setFilterType(type.id)}
-                                className={`chip-btn ${filterType === type.id ? 'active' : ''}`}
-                                aria-pressed={filterType === type.id}
+                                onClick={() => setViewMode('grid')}
+                                className={`icon-btn-small ${viewMode === 'grid' ? 'active' : ''}`}
+                                aria-pressed={viewMode === 'grid'}
+                                aria-label={t('tracker.grid_view')}
+                                title={t('tracker.grid_view')}
                             >
-                                {t(type.labelKey)}
+                                <LayoutGrid size={16} />
                             </button>
-                        ))}
+                            <button
+                                type="button"
+                                onClick={() => setViewMode('list')}
+                                className={`icon-btn-small ${viewMode === 'list' ? 'active' : ''}`}
+                                aria-pressed={viewMode === 'list'}
+                                aria-label={t('tracker.list_view')}
+                                title={t('tracker.list_view')}
+                            >
+                                <List size={16} />
+                            </button>
+                        </div>
                     </div>
 
-                    <div className="w-px h-6 bg-journal-line/50 mx-1 flex-shrink-0" />
+                    {/* Row 2: Filter Chips & Sort */}
+                    <div className="tracker-filter-row no-scrollbar">
+                        <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                            {[
+                                { id: 'all', labelKey: 'tracker.filter_all' },
+                                { id: 'standard', labelKey: 'tracker.filter_standard' },
+                                { id: 'event', labelKey: 'tracker.filter_event' },
+                            ].map(type => (
+                                <button
+                                    type="button"
+                                    key={type.id}
+                                    onClick={() => setFilterType(type.id)}
+                                    className={`chip-btn ${filterType === type.id ? 'active' : ''}`}
+                                    aria-pressed={filterType === type.id}
+                                >
+                                    {t(type.labelKey)}
+                                </button>
+                            ))}
+                        </div>
 
-                    {/* Sort Chip */}
-                    <button
-                        type="button"
-                        onClick={() => {
-                            const next = { 'default': 'desc', 'desc': 'asc', 'asc': 'default' };
-                            setSortOrder(next[sortOrder]);
-                        }}
-                        className={`chip-btn ${sortOrder !== 'default' ? 'active-secondary' : ''}`}
-                        aria-label={t('tracker.sort_default')}
-                    >
-                        <ArrowUpDown size={14} />
-                        <span>
-                            {sortOrder === 'default' ? t('tracker.sort_default') :
-                                sortOrder === 'desc' ? t('tracker.sort_desc') : t('tracker.sort_asc')}
-                        </span>
-                    </button>
+                        <div className="w-px h-5 bg-journal-line mx-0.5 sm:mx-1 flex-shrink-0" />
 
-                    <div className="flex-1" /> {/* Spacer */}
-
-                    {/* View Toggles */}
-
-
-                    <div className="flex items-center gap-1 bg-white/40 p-1 rounded-full border border-white/20">
                         <button
                             type="button"
-                            onClick={() => setViewMode('grid')}
-                            className={`icon-btn-small ${viewMode === 'grid' ? 'active' : ''}`}
-                            aria-pressed={viewMode === 'grid'}
-                            aria-label={t('tracker.grid_view')}
-                            title={t('tracker.grid_view')}
+                            onClick={() => {
+                                const next = { 'default': 'desc', 'desc': 'asc', 'asc': 'default' };
+                                setSortOrder(next[sortOrder]);
+                            }}
+                            className={`chip-btn ${sortOrder !== 'default' ? 'active-secondary' : ''}`}
+                            aria-label={t('tracker.sort_default')}
                         >
-                            <LayoutGrid size={16} />
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setViewMode('list')}
-                            className={`icon-btn-small ${viewMode === 'list' ? 'active' : ''}`}
-                            aria-pressed={viewMode === 'list'}
-                            aria-label={t('tracker.list_view')}
-                            title={t('tracker.list_view')}
-                        >
-                            <List size={16} />
+                            <ArrowUpDown size={14} />
+                            <span>
+                                {sortOrder === 'default' ? t('tracker.sort_default') :
+                                    sortOrder === 'desc' ? t('tracker.sort_desc') : t('tracker.sort_asc')}
+                            </span>
                         </button>
                     </div>
-
                 </div>
             </div>
 
@@ -280,7 +274,8 @@ const Tracker = () => {
 
             <p className="px-2 mb-3 text-xs md:text-sm font-semibold text-journal-muted">
                 {t('tracker.showing_categories')} <span className="text-journal-ink font-display font-bold">{filteredCategories.length}</span> {t('tracker.categories_unit')}
-                （{t('tracker.filter_label')}：{filterType === 'all' ? t('tracker.filter_all') : filterType === 'standard' ? t('tracker.filter_standard') : t('tracker.filter_event')}）
+                {' · '}
+                {t('tracker.filter_label')}: {filterType === 'all' ? t('tracker.filter_all') : filterType === 'standard' ? t('tracker.filter_standard') : t('tracker.filter_event')}
             </p>
 
             {viewMode === 'grid' ? (
